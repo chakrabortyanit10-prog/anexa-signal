@@ -1,16 +1,99 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# ANEXA Signal
 
-Currently, two official plugins are available:
+**Real-time Internet & Network Intelligence Dashboard**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+ANEXA Signal is a web-based dashboard designed to monitor network connectivity, measure HTTP response time, inspect browser network information, and perform backend connection diagnostics.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Overview:** Central dashboard for network measurements.
+- **Internet Monitor:** Periodic backend connectivity monitoring.
+- **Network Performance:** Latency, download and upload measurements with trend charts.
+- **Network Information:** Browser-provided connection information.
+- **Connection Diagnostics:** Backend connectivity and API response checks.
+- **Monitoring History:** Session-based measurement and diagnostic records.
 
-## Expanding the ESLint configuration
+## Technology Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React
+- Vite
+- JavaScript
+- CSS
+- Node.js
+- Express
+- Vitest
+- React Testing Library
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/chakrabortyanit10-prog/anexa-signal.git
+cd anexa-signal
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+## Run the Application
+
+Start the backend in the first terminal:
+
+```bash
+node server/server.js
+```
+
+Start the frontend in a second terminal:
+
+```bash
+npm run dev
+```
+
+Open the local URL provided by Vite, normally:
+
+`http://localhost:5173`
+
+## Available Commands
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start frontend development server |
+| `node server/server.js` | Start backend server |
+| `npm run test -- --run` | Run tests |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Create production build |
+| `npm run preview` | Preview production build |
+
+## Backend API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/network/ping` | Backend connectivity check |
+| GET | `/api/network/download-test` | Download test payload |
+| POST | `/api/network/upload-test` | Upload test payload |
+
+## Measurement Scope
+
+- Latency represents HTTP endpoint response time, not ICMP ping.
+- Download and upload measurements represent throughput between the browser and the configured backend test server. They are not verified ISP internet speeds.
+- Network Information API values are browser-provided estimates and depend on browser support.
+- Monitoring history is stored in memory and resets when the application session restarts.
+
+## Production Build
+
+```bash
+npm run build
+```
+
+The frontend production files are generated in the `dist/` directory.
+
+The Express backend requires separate deployment and production API configuration.
+
+## Repository
+
+https://github.com/chakrabortyanit10-prog/anexa-signal
