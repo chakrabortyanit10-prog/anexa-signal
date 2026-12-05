@@ -1,14 +1,47 @@
+
 import express from 'express'
 
 const app = express()
-const PORT = 3001
+
+const PORT = process.env.PORT || 3001
+const allowedOrigin = process.env.CORS_ORIGIN
 
 app.use(express.json())
 
-// ========================================
-// Network Connectivity Endpoint
-// ========================================
+// CORS Configuration
+app.use((req, res, next) => {
+  const origin = req.headers.origin
 
+  if (
+    !origin ||
+    !allowedOrigin ||
+    origin === allowedOrigin ||
+    origin.startsWith('http://localhost:')
+  ) {
+    if (origin) {
+      res.setHeader('Access-Control-Allow-Origin', origin)
+      res.setHeader('Vary', 'Origin')
+    }
+  }
+
+  res.setHeader(
+    'Access-Control-Allow-Methods',
+    'GET, POST, OPTIONS'
+  )
+
+  res.setHeader(
+    'Access-Control-Allow-Headers',
+    'Content-Type, Accept'
+  )
+
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204)
+  }
+
+  next()
+})
+
+// Connectivity Endpoint
 app.get('/api/network/ping', (req, res) => {
   res.status(200).json({
     status: 'ok',
@@ -16,11 +49,8 @@ app.get('/api/network/ping', (req, res) => {
   })
 })
 
-// ========================================
-// Download Speed Test Endpoint
-// ========================================
-
-const DOWNLOAD_TEST_SIZE = 5 * 1024 * 1024 // 5 MB
+// Download Test Endpoint
+const DOWNLOAD_TEST_SIZE = 5 * 1024 * 1024
 
 const downloadTestPayload = Buffer.alloc(
   DOWNLOAD_TEST_SIZE,
@@ -38,10 +68,7 @@ app.get('/api/network/download-test', (req, res) => {
   res.status(200).send(downloadTestPayload)
 })
 
-// ========================================
-// Upload Speed Test Endpoint
-// ========================================
-
+// Upload Test Endpoint
 app.post('/api/network/upload-test', (req, res) => {
   let receivedBytes = 0
 
@@ -58,12 +85,7 @@ app.post('/api/network/upload-test', (req, res) => {
   })
 })
 
-// ========================================
 // Start Server
-// ========================================
-
-app.listen(PORT, () => {
-  console.log(
-    `ANEXA Signal server running on http://localhost:${PORT}`
-  )
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`ANEXA Signal server running on port ${PORT}`)
 })
