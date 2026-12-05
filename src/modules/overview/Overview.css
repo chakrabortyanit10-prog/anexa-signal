@@ -1,0 +1,297 @@
+
+/* ========================================
+   ANEXA SIGNAL — OVERVIEW
+======================================== */
+
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  color: #e5edf8;
+}
+
+/* Heading */
+
+.overview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.overview-heading h2 {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin: 0 0 8px;
+}
+
+.overview-heading p {
+  margin: 0;
+  color: #91a4bd;
+  font-size: 14px;
+}
+
+/* ========================================
+   METRIC CARDS
+======================================== */
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.metric-card {
+  position: relative;
+  padding: 24px;
+  min-height: 155px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 14px;
+  background: linear-gradient(
+    145deg,
+    #151f32,
+    #111a2b
+  );
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(59, 130, 246, 0.35);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.metric-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.metric-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #9aabc2;
+}
+
+.metric-value {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #f1f5fb;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.metric-description {
+  color: #71839c;
+  font-size: 12px;
+}
+
+/* ========================================
+   PANELS
+======================================== */
+
+.overview-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.overview-panel {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 14px;
+  background: #131e30;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.panel-header h3 {
+  color: #e5edf8;
+  font-size: 17px;
+  font-weight: 650;
+  margin: 0 0 7px;
+}
+
+.panel-header p {
+  margin: 0;
+  color: #8fa1b9;
+  font-size: 13px;
+}
+
+/* ========================================
+   MEASUREMENT BUTTONS
+======================================== */
+
+.measurement-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.measurement-button {
+  padding: 11px 16px;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 9px;
+  background: #1b3155;
+  color: #e5efff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.measurement-button:hover:not(:disabled) {
+  background: #254779;
+  border-color: #3b82f6;
+  transform: translateY(-1px);
+}
+
+.measurement-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.measurement-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   STATUS / ERROR
+======================================== */
+
+.measurement-status {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.measurement-status:empty {
+  display: none;
+}
+
+.measurement-error {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  border-radius: 8px;
+  background: rgba(127, 29, 29, 0.15);
+  color: #fca5a5;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   NETWORK SUMMARY
+======================================== */
+
+.summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  font-size: 13px;
+}
+
+.summary-item:first-child {
+  padding-top: 0;
+}
+
+.summary-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.summary-item span:first-child {
+  color: #91a4bd;
+}
+
+.summary-item span:last-child {
+  color: #e5edf8;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1200px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .overview-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .overview {
+    gap: 18px;
+  }
+
+  .overview-heading h2 {
+    font-size: 20px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .metric-card {
+    min-height: auto;
+    padding: 20px;
+  }
+
+  .metric-value {
+    font-size: 27px;
+  }
+
+  .overview-panel {
+    padding: 18px;
+  }
+
+  .measurement-actions {
+    flex-direction: column;
+  }
+
+  .measurement-button {
+    width: 100%;
+  }
+
+  .summary-item {
+    gap: 10px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,196 @@
+
+/* ========================================
+   NETWORK INFORMATION
+======================================== */
+
+.network-information {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  padding: 28px;
+  color: #e5edf8;
+}
+
+/* Header */
+
+.network-information-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.network-information-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #60a5fa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.network-information-header h2 {
+  margin: 0;
+  color: #f1f5f9;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.network-information-header p {
+  margin: 9px 0 0;
+  color: #8495ab;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Status Panel */
+
+.network-information-status-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.network-information-status-panel > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.network-information-label {
+  color: #8495ab;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.network-information-status-panel strong {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.network-information-online {
+  color: #4ade80;
+}
+
+.network-information-offline {
+  color: #f87171;
+}
+
+.network-information-unknown {
+  color: #fbbf24;
+}
+
+/* Information Grid */
+
+.network-information-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.network-information-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 145px;
+  padding: 21px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.45);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.network-information-card:hover {
+  border-color: rgba(96, 165, 250, 0.35);
+  transform: translateY(-2px);
+}
+
+.network-information-card-label {
+  color: #8495ab;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.network-information-card-value {
+  margin-top: 18px;
+  color: #e5edf8;
+  font-size: 23px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.network-information-card p {
+  margin: 10px 0 0;
+  color: #71839c;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Notice */
+
+.network-information-notice {
+  padding: 19px 21px;
+  border: 1px solid rgba(96, 165, 250, 0.18);
+  border-left: 3px solid #60a5fa;
+  border-radius: 9px;
+  background: rgba(30, 58, 95, 0.16);
+}
+
+.network-information-notice strong {
+  display: block;
+  margin-bottom: 9px;
+  color: #93c5fd;
+  font-size: 13px;
+}
+
+.network-information-notice p {
+  margin: 0;
+  color: #91a2b8;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .network-information {
+    padding: 20px;
+  }
+
+  .network-information-header h2 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .network-information {
+    padding: 15px;
+    gap: 18px;
+  }
+
+  .network-information-status-panel,
+  .network-information-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .network-information-status-panel {
+    gap: 22px;
+    padding: 18px;
+  }
+
+  .network-information-card {
+    min-height: 125px;
+    padding: 18px;
+  }
+
+  .network-information-card-value {
+    font-size: 21px;
+  }
+}

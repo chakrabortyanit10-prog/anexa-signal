@@ -1,0 +1,129 @@
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 4px 0 28px;
+  border-bottom: 1px solid #1e293b;
+  margin-bottom: 28px;
+}
+
+.dashboard-header-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dashboard-header-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.header-eyebrow-line {
+  width: 18px;
+  height: 2px;
+  background: #3b82f6;
+  border-radius: 2px;
+}
+
+.dashboard-header-eyebrow span:last-child {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #64748b;
+}
+
+.dashboard-header-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-header-heading h1 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.7px;
+  color: #f1f5f9;
+}
+
+.dashboard-header-description {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+.dashboard-header-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.monitoring-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 15px;
+  background: #111c2e;
+  border: 1px solid #243248;
+  border-radius: 10px;
+}
+
+.monitoring-status-indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #64748b;
+  flex-shrink: 0;
+}
+
+.monitoring-status-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.monitoring-status-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #64748b;
+}
+
+.monitoring-status-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+  }
+
+  .dashboard-header-heading h1 {
+    font-size: 23px;
+  }
+
+  .dashboard-header-right {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header-description {
+    font-size: 12px;
+  }
+
+  .monitoring-status {
+    padding: 10px 12px;
+  }
+}
