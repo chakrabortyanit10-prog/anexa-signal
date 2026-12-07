@@ -1,0 +1,139 @@
+
+.monitoring-history {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.monitoring-history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.monitoring-history-heading h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.monitoring-history-heading p,
+.history-panel-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.history-count {
+  padding: 9px 14px;
+  border: 1px solid #29364b;
+  border-radius: 8px;
+  background: #151f30;
+  color: #93c5fd;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.history-panel {
+  overflow: hidden;
+  border: 1px solid #29364b;
+  border-radius: 12px;
+  background: #151f30;
+}
+
+.history-panel-header {
+  padding: 22px;
+  border-bottom: 1px solid #29364b;
+}
+
+.history-panel-header h3 {
+  margin: 0 0 7px;
+  color: #f1f5f9;
+  font-size: 16px;
+}
+
+.history-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.history-table th,
+.history-table td {
+  padding: 16px 22px;
+  border-bottom: 1px solid #29364b;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.history-table th {
+  background: #111b2c;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.history-table td {
+  color: #dbe4f0;
+}
+
+.history-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.history-table tbody tr:hover {
+  background: #1a2940;
+}
+
+.history-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.history-status.success {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+}
+
+.history-status.failed {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+}
+
+.history-empty {
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.history-empty h3 {
+  margin: 0 0 8px;
+  color: #e2e8f0;
+  font-size: 16px;
+}
+
+.history-empty p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .monitoring-history-heading {
+    align-items: flex-start;
+  }
+
+  .history-table th,
+  .history-table td {
+    padding: 13px 15px;
+  }
+}

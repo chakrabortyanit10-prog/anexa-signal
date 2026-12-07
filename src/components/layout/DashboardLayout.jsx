@@ -9,6 +9,7 @@ import InternetMonitor from '../../modules/internet-monitor/InternetMonitor'
 import NetworkPerformance from '../../modules/network-performance/NetworkPerformance'
 import NetworkInformation from '../../modules/network-information/NetworkInformation'
 import ConnectionDiagnostics from '../../modules/connection-diagnostics/ConnectionDiagnostics'
+import MonitoringHistory from '../../modules/monitoring-history/MonitoringHistory'
 
 import './DashboardLayout.css'
 
@@ -29,6 +30,9 @@ function DashboardLayout() {
       case 'Connection Diagnostics':
         return <ConnectionDiagnostics />
 
+      case 'Monitoring History':
+        return <MonitoringHistory />
+
       case 'Overview':
       default:
         return <Overview />
@@ -44,7 +48,6 @@ function DashboardLayout() {
 
       <main className="dashboard-content">
         <DashboardHeader />
-
         {renderPage()}
       </main>
     </div>
