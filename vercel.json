@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://anexa-signal.onrender.com/api/$1"
+    }
+  ]
+}
